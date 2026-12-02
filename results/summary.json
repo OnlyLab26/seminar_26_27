@@ -1,0 +1,1030 @@
+{
+  "config": {
+    "provider": "groq",
+    "models": {
+      "small": "openai/gpt-oss-20b",
+      "large": "openai/gpt-oss-120b",
+      "router": "openai/gpt-oss-20b",
+      "judge": "openai/gpt-oss-120b"
+    },
+    "prices_usd_per_mtok": {
+      "openai/gpt-oss-20b": {
+        "in": 0.075,
+        "out": 0.3
+      },
+      "openai/gpt-oss-120b": {
+        "in": 0.15,
+        "out": 0.6
+      }
+    },
+    "prices_source": {
+      "url": "https://groq.com/pricing/",
+      "read_on": "2026-11-16",
+      "note": "Published Groq Developer Plan rates used for estimated cost comparison. Actual Free Plan usage within applicable limits may cost $0."
+    },
+    "pass_threshold": 8,
+    "non_inferiority_margin_pp": 5,
+    "runs": 5,
+    "max_tokens_generation": 4096,
+    "max_tokens_router": 2048,
+    "max_tokens_judge": 2048,
+    "temperature": null,
+    "budget_usd_cap": 8,
+    "policy": {
+      "simple": "small",
+      "medium": "small",
+      "complex": "large"
+    }
+  },
+  "expected_runs": 5,
+  "runs": 5,
+  "expected_prompts_per_run": 30,
+  "complete": true,
+  "warnings": [
+    "run-5: 1 invalid router output(s); fallback to Large. Invalid predictions count as incorrect."
+  ],
+  "policies": {
+    "A_large_only": {
+      "n": {
+        "median": 30,
+        "min": 30,
+        "max": 30,
+        "n": 5
+      },
+      "cost_usd_per_request": {
+        "median": 0.00064885,
+        "min": 0.0006167499999999998,
+        "max": 0.0006559300000000001,
+        "n": 5
+      },
+      "eval_score_pass_rate_pct": {
+        "median": 96.66666666666667,
+        "min": 93.33333333333333,
+        "max": 100,
+        "n": 5
+      },
+      "quality_out_of_10": {
+        "median": 9.833333333333334,
+        "min": 9.658333333333333,
+        "max": 9.916666666666666,
+        "n": 5
+      },
+      "latency_mean_ms": {
+        "median": 2702.9,
+        "min": 2559.4666666666667,
+        "max": 2763.3333333333335,
+        "n": 5
+      },
+      "latency_p50_ms": {
+        "median": 2871.5,
+        "min": 2616.5,
+        "max": 2950,
+        "n": 5
+      },
+      "latency_p95_ms": {
+        "median": 4195.6,
+        "min": 3948.35,
+        "max": 4672.649999999998,
+        "n": 5
+      },
+      "cost_simple": {
+        "median": 0.00029748000000000003,
+        "min": 0.00028073999999999997,
+        "max": 0.00031836,
+        "n": 5
+      },
+      "quality_simple": {
+        "median": 9.5,
+        "min": 9.375,
+        "max": 9.875,
+        "n": 5
+      },
+      "cost_medium": {
+        "median": 0.0006971699999999998,
+        "min": 0.0006401099999999999,
+        "max": 0.0007082699999999999,
+        "n": 5
+      },
+      "quality_medium": {
+        "median": 10,
+        "min": 9.8,
+        "max": 10,
+        "n": 5
+      },
+      "cost_complex": {
+        "median": 0.0009620399999999999,
+        "min": 0.0008917799999999998,
+        "max": 0.00097362,
+        "n": 5
+      },
+      "quality_complex": {
+        "median": 10,
+        "min": 9.6,
+        "max": 10,
+        "n": 5
+      }
+    },
+    "S_small_only": {
+      "n": {
+        "median": 30,
+        "min": 30,
+        "max": 30,
+        "n": 5
+      },
+      "cost_usd_per_request": {
+        "median": 0.000367765,
+        "min": 0.00036034500000000003,
+        "max": 0.00038724499999999993,
+        "n": 5
+      },
+      "eval_score_pass_rate_pct": {
+        "median": 96.66666666666667,
+        "min": 90,
+        "max": 96.66666666666667,
+        "n": 5
+      },
+      "quality_out_of_10": {
+        "median": 9.491666666666667,
+        "min": 9.458333333333334,
+        "max": 9.641666666666667,
+        "n": 5
+      },
+      "latency_mean_ms": {
+        "median": 1827.1,
+        "min": 1788.1333333333334,
+        "max": 2002.8666666666666,
+        "n": 5
+      },
+      "latency_p50_ms": {
+        "median": 1828,
+        "min": 1791,
+        "max": 2007,
+        "n": 5
+      },
+      "latency_p95_ms": {
+        "median": 2866.1,
+        "min": 2603.95,
+        "max": 3306.299999999999,
+        "n": 5
+      },
+      "cost_simple": {
+        "median": 0.00019830000000000005,
+        "min": 0.0001683,
+        "max": 0.0002271,
+        "n": 5
+      },
+      "quality_simple": {
+        "median": 9.375,
+        "min": 8.875,
+        "max": 9.625,
+        "n": 5
+      },
+      "cost_medium": {
+        "median": 0.00039337499999999995,
+        "min": 0.00037015499999999994,
+        "max": 0.000413775,
+        "n": 5
+      },
+      "quality_medium": {
+        "median": 9.7,
+        "min": 9.3,
+        "max": 9.8,
+        "n": 5
+      },
+      "cost_complex": {
+        "median": 0.00051126,
+        "min": 0.00050052,
+        "max": 0.0005549999999999999,
+        "n": 5
+      },
+      "quality_complex": {
+        "median": 9.6,
+        "min": 9.3,
+        "max": 10,
+        "n": 5
+      }
+    },
+    "B_routing": {
+      "n": {
+        "median": 30,
+        "min": 30,
+        "max": 30,
+        "n": 5
+      },
+      "cost_usd_per_request": {
+        "median": 0.000572755,
+        "min": 0.00054581,
+        "max": 0.0005830599999999999,
+        "n": 5
+      },
+      "eval_score_pass_rate_pct": {
+        "median": 93.33333333333333,
+        "min": 90,
+        "max": 96.66666666666667,
+        "n": 5
+      },
+      "quality_out_of_10": {
+        "median": 9.616666666666667,
+        "min": 9.491666666666667,
+        "max": 9.741666666666667,
+        "n": 5
+      },
+      "latency_mean_ms": {
+        "median": 2971.0333333333333,
+        "min": 2961.733333333333,
+        "max": 3164.733333333333,
+        "n": 5
+      },
+      "latency_p50_ms": {
+        "median": 2721,
+        "min": 2547,
+        "max": 2878,
+        "n": 5
+      },
+      "latency_p95_ms": {
+        "median": 4936.75,
+        "min": 4661.15,
+        "max": 5553.549999999997,
+        "n": 5
+      },
+      "cost_simple": {
+        "median": 0.00023522999999999998,
+        "min": 0.00020967,
+        "max": 0.00026765999999999997,
+        "n": 5
+      },
+      "quality_simple": {
+        "median": 9.375,
+        "min": 8.875,
+        "max": 9.625,
+        "n": 5
+      },
+      "cost_medium": {
+        "median": 0.00046850999999999994,
+        "min": 0.00042498,
+        "max": 0.0004937400000000001,
+        "n": 5
+      },
+      "quality_medium": {
+        "median": 9.7,
+        "min": 9.5,
+        "max": 9.8,
+        "n": 5
+      },
+      "cost_complex": {
+        "median": 0.00102954,
+        "min": 0.00093402,
+        "max": 0.0010454400000000001,
+        "n": 5
+      },
+      "quality_complex": {
+        "median": 10,
+        "min": 9.6,
+        "max": 10,
+        "n": 5
+      }
+    },
+    "B_medium_to_large": {
+      "n": {
+        "median": 30,
+        "min": 30,
+        "max": 30,
+        "n": 5
+      },
+      "cost_usd_per_request": {
+        "median": 0.0006718049999999999,
+        "min": 0.000641275,
+        "max": 0.000679315,
+        "n": 5
+      },
+      "eval_score_pass_rate_pct": {
+        "median": 93.33333333333333,
+        "min": 90,
+        "max": 96.66666666666667,
+        "n": 5
+      },
+      "quality_out_of_10": {
+        "median": 9.75,
+        "min": 9.558333333333334,
+        "max": 9.808333333333334,
+        "n": 5
+      },
+      "latency_mean_ms": {
+        "median": 3318.766666666667,
+        "min": 3203.0333333333333,
+        "max": 3397.9333333333334,
+        "n": 5
+      },
+      "latency_p50_ms": {
+        "median": 3511.5,
+        "min": 3377,
+        "max": 3735.5,
+        "n": 5
+      },
+      "latency_p95_ms": {
+        "median": 4936.75,
+        "min": 4661.15,
+        "max": 5553.549999999997,
+        "n": 5
+      },
+      "cost_simple": {
+        "median": 0.00023522999999999998,
+        "min": 0.00020967,
+        "max": 0.00026765999999999997,
+        "n": 5
+      },
+      "quality_simple": {
+        "median": 9.375,
+        "min": 8.875,
+        "max": 9.625,
+        "n": 5
+      },
+      "cost_medium": {
+        "median": 0.0007564649999999999,
+        "min": 0.000694935,
+        "max": 0.000774105,
+        "n": 5
+      },
+      "quality_medium": {
+        "median": 10,
+        "min": 9.8,
+        "max": 10,
+        "n": 5
+      },
+      "cost_complex": {
+        "median": 0.00102954,
+        "min": 0.0009612300000000001,
+        "max": 0.0010454400000000001,
+        "n": 5
+      },
+      "quality_complex": {
+        "median": 10,
+        "min": 9.6,
+        "max": 10,
+        "n": 5
+      }
+    },
+    "Oracle_perfect_router": {
+      "n": {
+        "median": 30,
+        "min": 30,
+        "max": 30,
+        "n": 5
+      },
+      "cost_usd_per_request": {
+        "median": 0.000507335,
+        "min": 0.0004907949999999999,
+        "max": 0.0005285649999999999,
+        "n": 5
+      },
+      "eval_score_pass_rate_pct": {
+        "median": 93.33333333333333,
+        "min": 90,
+        "max": 96.66666666666667,
+        "n": 5
+      },
+      "quality_out_of_10": {
+        "median": 9.558333333333334,
+        "min": 9.491666666666667,
+        "max": 9.741666666666667,
+        "n": 5
+      },
+      "latency_mean_ms": {
+        "median": 2303.133333333333,
+        "min": 2240.6,
+        "max": 2426.5666666666666,
+        "n": 5
+      },
+      "latency_p50_ms": {
+        "median": 1925,
+        "min": 1810,
+        "max": 2094.5,
+        "n": 5
+      },
+      "latency_p95_ms": {
+        "median": 4195.6,
+        "min": 3948.35,
+        "max": 4672.649999999998,
+        "n": 5
+      },
+      "cost_simple": {
+        "median": 0.00019830000000000005,
+        "min": 0.0001683,
+        "max": 0.0002271,
+        "n": 5
+      },
+      "quality_simple": {
+        "median": 9.375,
+        "min": 8.875,
+        "max": 9.625,
+        "n": 5
+      },
+      "cost_medium": {
+        "median": 0.00039337499999999995,
+        "min": 0.00037015499999999994,
+        "max": 0.000413775,
+        "n": 5
+      },
+      "quality_medium": {
+        "median": 9.7,
+        "min": 9.3,
+        "max": 9.8,
+        "n": 5
+      },
+      "cost_complex": {
+        "median": 0.0009620399999999999,
+        "min": 0.0008917799999999998,
+        "max": 0.00097362,
+        "n": 5
+      },
+      "quality_complex": {
+        "median": 10,
+        "min": 9.6,
+        "max": 10,
+        "n": 5
+      }
+    }
+  },
+  "comparisons": {
+    "S_small_only_vs_A": {
+      "cost_saving_pct": {
+        "median": 43.22146064760103,
+        "min": 40.31825537489405,
+        "max": 43.33922827130945,
+        "n": 5
+      },
+      "pass_rate_delta_pp": {
+        "median": -3.3333333333333286,
+        "min": -10,
+        "max": 3.333333333333343,
+        "n": 5
+      },
+      "latency_mean_delta_ms": {
+        "median": -871.9333333333332,
+        "min": -975.2,
+        "max": -619.2333333333333,
+        "n": 5
+      },
+      "quality_delta_points": {
+        "median": -0.31666666666666643,
+        "min": -0.42499999999999893,
+        "max": -0.08333333333333215,
+        "n": 5
+      },
+      "latency_p50_delta_ms": {
+        "median": -1075.5,
+        "min": -1122.5,
+        "max": -609.5,
+        "n": 5
+      }
+    },
+    "B_routing_vs_A": {
+      "cost_saving_pct": {
+        "median": 11.160927509436858,
+        "min": 10.139477537181174,
+        "max": 13.998266761206956,
+        "n": 5
+      },
+      "pass_rate_delta_pp": {
+        "median": -3.3333333333333286,
+        "min": -10,
+        "max": 3.333333333333343,
+        "n": 5
+      },
+      "latency_mean_delta_ms": {
+        "median": 314.4333333333334,
+        "min": 200.33333333333303,
+        "max": 461.83333333333303,
+        "n": 5
+      },
+      "quality_delta_points": {
+        "median": -0.19166666666666643,
+        "min": -0.3333333333333339,
+        "max": 0.016666666666667496,
+        "n": 5
+      },
+      "latency_p50_delta_ms": {
+        "median": -72,
+        "min": -356.5,
+        "max": 104.5,
+        "n": 5
+      }
+    },
+    "B_medium_to_large_vs_A": {
+      "cost_saving_pct": {
+        "median": -3.976489663559013,
+        "min": -4.66296895462599,
+        "max": -2.2445442369810165,
+        "n": 5
+      },
+      "pass_rate_delta_pp": {
+        "median": -3.3333333333333286,
+        "min": -10,
+        "max": 3.333333333333343,
+        "n": 5
+      },
+      "latency_mean_delta_ms": {
+        "median": 643.5666666666666,
+        "min": 541.0666666666666,
+        "max": 695.0333333333333,
+        "n": 5
+      },
+      "quality_delta_points": {
+        "median": -0.08333333333333393,
+        "min": -0.3333333333333339,
+        "max": 0.08333333333333393,
+        "n": 5
+      },
+      "latency_p50_delta_ms": {
+        "median": 713.5,
+        "min": 568,
+        "max": 803,
+        "n": 5
+      }
+    },
+    "Oracle_perfect_router_vs_A": {
+      "cost_saving_pct": {
+        "median": 20.039288190432146,
+        "min": 18.53818293904601,
+        "max": 22.666824233829676,
+        "n": 5
+      },
+      "pass_rate_delta_pp": {
+        "median": -3.3333333333333286,
+        "min": -10,
+        "max": 3.333333333333343,
+        "n": 5
+      },
+      "latency_mean_delta_ms": {
+        "median": -373.0666666666666,
+        "min": -499.0333333333333,
+        "max": -256.3333333333335,
+        "n": 5
+      },
+      "quality_delta_points": {
+        "median": -0.19166666666666643,
+        "min": -0.3333333333333339,
+        "max": 0.016666666666667496,
+        "n": 5
+      },
+      "latency_p50_delta_ms": {
+        "median": -1025,
+        "min": -1061.5,
+        "max": -536,
+        "n": 5
+      }
+    }
+  },
+  "router_accuracy": {
+    "median": 1,
+    "min": 0.9333333333333333,
+    "max": 1,
+    "n": 5
+  },
+  "total_spend_usd_all_calls": 0.27914205,
+  "total_spend_usd_judge": 0.11885925,
+  "consistency_mean_per_prompt_stdev_of_quality": {
+    "A_large_only": 0.3350587394744107,
+    "S_small_only": 0.6419885096682719,
+    "B_routing": 0.5044741322847777,
+    "B_medium_to_large": 0.3986995667501419,
+    "Oracle_perfect_router": 0.5491954918347735
+  },
+  "per_run": [
+    {
+      "run": "run-1",
+      "n_prompts": 30,
+      "skipped_prompts": 0,
+      "invalid_router_outputs": 0,
+      "invalid_raw_records": 0,
+      "router_accuracy": 1,
+      "spend_usd_all_calls": 0.05509980000000001,
+      "spend_usd_judge": 0.023971199999999998,
+      "policies": {
+        "A_large_only": {
+          "n": 30,
+          "cost_usd_per_request": 0.0006167499999999998,
+          "eval_score_pass_rate_pct": 93.33333333333333,
+          "quality_out_of_10": 9.725,
+          "latency_mean_ms": 2559.4666666666667,
+          "latency_p50_ms": 2616.5,
+          "latency_p95_ms": 3948.35,
+          "cost_simple": 0.00031836,
+          "quality_simple": 9.375,
+          "cost_medium": 0.0006401099999999999,
+          "quality_medium": 9.9,
+          "cost_complex": 0.0008917799999999998,
+          "quality_complex": 9.9
+        },
+        "S_small_only": {
+          "n": 30,
+          "cost_usd_per_request": 0.00036592499999999996,
+          "eval_score_pass_rate_pct": 96.66666666666667,
+          "quality_out_of_10": 9.641666666666667,
+          "latency_mean_ms": 1940.2333333333333,
+          "latency_p50_ms": 2007,
+          "latency_p95_ms": 2638.149999999999,
+          "cost_simple": 0.0002271,
+          "quality_simple": 9.625,
+          "cost_medium": 0.00037015499999999994,
+          "quality_medium": 9.7,
+          "cost_complex": 0.00050052,
+          "quality_complex": 9.6
+        },
+        "B_routing": {
+          "n": 30,
+          "cost_usd_per_request": 0.00055129,
+          "eval_score_pass_rate_pct": 96.66666666666667,
+          "quality_out_of_10": 9.741666666666667,
+          "latency_mean_ms": 2961.733333333333,
+          "latency_p50_ms": 2721,
+          "latency_p95_ms": 4661.15,
+          "cost_simple": 0.00026765999999999997,
+          "quality_simple": 9.625,
+          "cost_medium": 0.00042498,
+          "quality_medium": 9.7,
+          "cost_complex": 0.0009612300000000001,
+          "quality_complex": 9.9
+        },
+        "B_medium_to_large": {
+          "n": 30,
+          "cost_usd_per_request": 0.000641275,
+          "eval_score_pass_rate_pct": 96.66666666666667,
+          "quality_out_of_10": 9.808333333333334,
+          "latency_mean_ms": 3203.0333333333333,
+          "latency_p50_ms": 3419.5,
+          "latency_p95_ms": 4661.15,
+          "cost_simple": 0.00026765999999999997,
+          "quality_simple": 9.625,
+          "cost_medium": 0.000694935,
+          "quality_medium": 9.9,
+          "cost_complex": 0.0009612300000000001,
+          "quality_complex": 9.9
+        },
+        "Oracle_perfect_router": {
+          "n": 30,
+          "cost_usd_per_request": 0.0004963449999999999,
+          "eval_score_pass_rate_pct": 96.66666666666667,
+          "quality_out_of_10": 9.741666666666667,
+          "latency_mean_ms": 2303.133333333333,
+          "latency_p50_ms": 2080.5,
+          "latency_p95_ms": 3948.35,
+          "cost_simple": 0.0002271,
+          "quality_simple": 9.625,
+          "cost_medium": 0.00037015499999999994,
+          "quality_medium": 9.7,
+          "cost_complex": 0.0008917799999999998,
+          "quality_complex": 9.9
+        }
+      }
+    },
+    {
+      "run": "run-2",
+      "n_prompts": 30,
+      "skipped_prompts": 0,
+      "invalid_router_outputs": 0,
+      "invalid_raw_records": 0,
+      "router_accuracy": 1,
+      "spend_usd_all_calls": 0.056938349999999985,
+      "spend_usd_judge": 0.024220650000000003,
+      "policies": {
+        "A_large_only": {
+          "n": 30,
+          "cost_usd_per_request": 0.00064885,
+          "eval_score_pass_rate_pct": 93.33333333333333,
+          "quality_out_of_10": 9.658333333333333,
+          "latency_mean_ms": 2702.9,
+          "latency_p50_ms": 2809,
+          "latency_p95_ms": 4672.649999999998,
+          "cost_simple": 0.0002840999999999999,
+          "quality_simple": 9.375,
+          "cost_medium": 0.0006888299999999999,
+          "quality_medium": 10,
+          "cost_complex": 0.00097362,
+          "quality_complex": 9.6
+        },
+        "S_small_only": {
+          "n": 30,
+          "cost_usd_per_request": 0.00038724499999999993,
+          "eval_score_pass_rate_pct": 96.66666666666667,
+          "quality_out_of_10": 9.458333333333334,
+          "latency_mean_ms": 2002.8666666666666,
+          "latency_p50_ms": 1962,
+          "latency_p95_ms": 3306.299999999999,
+          "cost_simple": 0.00019830000000000005,
+          "quality_simple": 9.375,
+          "cost_medium": 0.000413775,
+          "quality_medium": 9.5,
+          "cost_complex": 0.0005496599999999999,
+          "quality_complex": 9.5
+        },
+        "B_routing": {
+          "n": 30,
+          "cost_usd_per_request": 0.0005830599999999999,
+          "eval_score_pass_rate_pct": 93.33333333333333,
+          "quality_out_of_10": 9.491666666666667,
+          "latency_mean_ms": 3164.733333333333,
+          "latency_p50_ms": 2772.5,
+          "latency_p95_ms": 5553.549999999997,
+          "cost_simple": 0.00023522999999999998,
+          "quality_simple": 9.375,
+          "cost_medium": 0.00046850999999999994,
+          "quality_medium": 9.5,
+          "cost_complex": 0.0010454400000000001,
+          "quality_complex": 9.6
+        },
+        "B_medium_to_large": {
+          "n": 30,
+          "cost_usd_per_request": 0.0006747449999999999,
+          "eval_score_pass_rate_pct": 93.33333333333333,
+          "quality_out_of_10": 9.658333333333333,
+          "latency_mean_ms": 3397.9333333333334,
+          "latency_p50_ms": 3377,
+          "latency_p95_ms": 5553.549999999997,
+          "cost_simple": 0.00023522999999999998,
+          "quality_simple": 9.375,
+          "cost_medium": 0.0007435650000000001,
+          "quality_medium": 10,
+          "cost_complex": 0.0010454400000000001,
+          "quality_complex": 9.6
+        },
+        "Oracle_perfect_router": {
+          "n": 30,
+          "cost_usd_per_request": 0.0005285649999999999,
+          "eval_score_pass_rate_pct": 93.33333333333333,
+          "quality_out_of_10": 9.491666666666667,
+          "latency_mean_ms": 2426.5666666666666,
+          "latency_p50_ms": 2094.5,
+          "latency_p95_ms": 4672.649999999998,
+          "cost_simple": 0.00019830000000000005,
+          "quality_simple": 9.375,
+          "cost_medium": 0.000413775,
+          "quality_medium": 9.5,
+          "cost_complex": 0.00097362,
+          "quality_complex": 9.6
+        }
+      }
+    },
+    {
+      "run": "run-3",
+      "n_prompts": 30,
+      "skipped_prompts": 0,
+      "invalid_router_outputs": 0,
+      "invalid_raw_records": 0,
+      "router_accuracy": 1,
+      "spend_usd_all_calls": 0.05548079999999999,
+      "spend_usd_judge": 0.0232476,
+      "policies": {
+        "A_large_only": {
+          "n": 30,
+          "cost_usd_per_request": 0.00064905,
+          "eval_score_pass_rate_pct": 100,
+          "quality_out_of_10": 9.916666666666666,
+          "latency_mean_ms": 2693.7,
+          "latency_p50_ms": 2903.5,
+          "latency_p95_ms": 4195.6,
+          "cost_simple": 0.00028073999999999997,
+          "quality_simple": 9.75,
+          "cost_medium": 0.0007014899999999999,
+          "quality_medium": 10,
+          "cost_complex": 0.00096492,
+          "quality_complex": 10
+        },
+        "S_small_only": {
+          "n": 30,
+          "cost_usd_per_request": 0.000367765,
+          "eval_score_pass_rate_pct": 96.66666666666667,
+          "quality_out_of_10": 9.491666666666667,
+          "latency_mean_ms": 1821.7666666666667,
+          "latency_p50_ms": 1828,
+          "latency_p95_ms": 2603.95,
+          "cost_simple": 0.00019866000000000003,
+          "quality_simple": 9.375,
+          "cost_medium": 0.00039337499999999995,
+          "quality_medium": 9.8,
+          "cost_complex": 0.00051126,
+          "quality_complex": 9.3
+        },
+        "B_routing": {
+          "n": 30,
+          "cost_usd_per_request": 0.0005766100000000001,
+          "eval_score_pass_rate_pct": 96.66666666666667,
+          "quality_out_of_10": 9.725,
+          "latency_mean_ms": 3008.133333333333,
+          "latency_p50_ms": 2547,
+          "latency_p95_ms": 4936.75,
+          "cost_simple": 0.00023754,
+          "quality_simple": 9.375,
+          "cost_medium": 0.00044835,
+          "quality_medium": 9.8,
+          "cost_complex": 0.0010439400000000001,
+          "quality_complex": 10
+        },
+        "B_medium_to_large": {
+          "n": 30,
+          "cost_usd_per_request": 0.000679315,
+          "eval_score_pass_rate_pct": 96.66666666666667,
+          "quality_out_of_10": 9.791666666666666,
+          "latency_mean_ms": 3337.5333333333333,
+          "latency_p50_ms": 3511.5,
+          "latency_p95_ms": 4936.75,
+          "cost_simple": 0.00023754,
+          "quality_simple": 9.375,
+          "cost_medium": 0.0007564649999999999,
+          "quality_medium": 10,
+          "cost_complex": 0.0010439400000000001,
+          "quality_complex": 10
+        },
+        "Oracle_perfect_router": {
+          "n": 30,
+          "cost_usd_per_request": 0.0005189850000000001,
+          "eval_score_pass_rate_pct": 96.66666666666667,
+          "quality_out_of_10": 9.725,
+          "latency_mean_ms": 2320.633333333333,
+          "latency_p50_ms": 1871.5,
+          "latency_p95_ms": 4195.6,
+          "cost_simple": 0.00019866000000000003,
+          "quality_simple": 9.375,
+          "cost_medium": 0.00039337499999999995,
+          "quality_medium": 9.8,
+          "cost_complex": 0.00096492,
+          "quality_complex": 10
+        }
+      }
+    },
+    {
+      "run": "run-4",
+      "n_prompts": 30,
+      "skipped_prompts": 0,
+      "invalid_router_outputs": 0,
+      "invalid_raw_records": 0,
+      "router_accuracy": 0.9333333333333333,
+      "spend_usd_all_calls": 0.05518094999999998,
+      "spend_usd_judge": 0.02357325,
+      "policies": {
+        "A_large_only": {
+          "n": 30,
+          "cost_usd_per_request": 0.00063465,
+          "eval_score_pass_rate_pct": 96.66666666666667,
+          "quality_out_of_10": 9.833333333333334,
+          "latency_mean_ms": 2739.633333333333,
+          "latency_p50_ms": 2950,
+          "latency_p95_ms": 4132.45,
+          "cost_simple": 0.00030665999999999994,
+          "quality_simple": 9.5,
+          "cost_medium": 0.0006971699999999998,
+          "quality_medium": 10,
+          "cost_complex": 0.0009001200000000001,
+          "quality_complex": 10
+        },
+        "S_small_only": {
+          "n": 30,
+          "cost_usd_per_request": 0.00036034500000000003,
+          "eval_score_pass_rate_pct": 90,
+          "quality_out_of_10": 9.516666666666667,
+          "latency_mean_ms": 1827.1,
+          "latency_p50_ms": 1827.5,
+          "latency_p95_ms": 2919.7499999999995,
+          "cost_simple": 0.00017360999999999999,
+          "quality_simple": 9.25,
+          "cost_medium": 0.00039865499999999993,
+          "quality_medium": 9.3,
+          "cost_complex": 0.0005087699999999999,
+          "quality_complex": 10
+        },
+        "B_routing": {
+          "n": 30,
+          "cost_usd_per_request": 0.00054581,
+          "eval_score_pass_rate_pct": 93.33333333333333,
+          "quality_out_of_10": 9.616666666666667,
+          "latency_mean_ms": 2971.0333333333333,
+          "latency_p50_ms": 2878,
+          "latency_p95_ms": 4840.4,
+          "cost_simple": 0.00020967,
+          "quality_simple": 9.25,
+          "cost_medium": 0.0004937400000000001,
+          "quality_medium": 9.6,
+          "cost_complex": 0.00093402,
+          "quality_complex": 10
+        },
+        "B_medium_to_large": {
+          "n": 30,
+          "cost_usd_per_request": 0.0006488949999999999,
+          "eval_score_pass_rate_pct": 93.33333333333333,
+          "quality_out_of_10": 9.75,
+          "latency_mean_ms": 3280.7,
+          "latency_p50_ms": 3735.5,
+          "latency_p95_ms": 4930.4,
+          "cost_simple": 0.00020967,
+          "quality_simple": 9.25,
+          "cost_medium": 0.000766425,
+          "quality_medium": 10,
+          "cost_complex": 0.00097059,
+          "quality_complex": 10
+        },
+        "Oracle_perfect_router": {
+          "n": 30,
+          "cost_usd_per_request": 0.0004907949999999999,
+          "eval_score_pass_rate_pct": 90,
+          "quality_out_of_10": 9.516666666666667,
+          "latency_mean_ms": 2240.6,
+          "latency_p50_ms": 1925,
+          "latency_p95_ms": 4015.899999999999,
+          "cost_simple": 0.00017360999999999999,
+          "quality_simple": 9.25,
+          "cost_medium": 0.00039865499999999993,
+          "quality_medium": 9.3,
+          "cost_complex": 0.0009001200000000001,
+          "quality_complex": 10
+        }
+      }
+    },
+    {
+      "run": "run-5",
+      "n_prompts": 30,
+      "skipped_prompts": 0,
+      "invalid_router_outputs": 1,
+      "invalid_raw_records": 0,
+      "router_accuracy": 0.9666666666666667,
+      "spend_usd_all_calls": 0.05644215,
+      "spend_usd_judge": 0.023846549999999994,
+      "policies": {
+        "A_large_only": {
+          "n": 30,
+          "cost_usd_per_request": 0.0006559300000000001,
+          "eval_score_pass_rate_pct": 100,
+          "quality_out_of_10": 9.891666666666667,
+          "latency_mean_ms": 2763.3333333333335,
+          "latency_p50_ms": 2871.5,
+          "latency_p95_ms": 4408.449999999999,
+          "cost_simple": 0.00029748000000000003,
+          "quality_simple": 9.875,
+          "cost_medium": 0.0007082699999999999,
+          "quality_medium": 9.8,
+          "cost_complex": 0.0009620399999999999,
+          "quality_complex": 10
+        },
+        "S_small_only": {
+          "n": 30,
+          "cost_usd_per_request": 0.000371655,
+          "eval_score_pass_rate_pct": 90,
+          "quality_out_of_10": 9.491666666666667,
+          "latency_mean_ms": 1788.1333333333334,
+          "latency_p50_ms": 1791,
+          "latency_p95_ms": 2866.1,
+          "cost_simple": 0.0001683,
+          "quality_simple": 8.875,
+          "cost_medium": 0.0003916650000000001,
+          "quality_medium": 9.8,
+          "cost_complex": 0.0005549999999999999,
+          "quality_complex": 9.8
+        },
+        "B_routing": {
+          "n": 30,
+          "cost_usd_per_request": 0.000572755,
+          "eval_score_pass_rate_pct": 90,
+          "quality_out_of_10": 9.558333333333334,
+          "latency_mean_ms": 2963.6666666666665,
+          "latency_p50_ms": 2558,
+          "latency_p95_ms": 5143.099999999999,
+          "cost_simple": 0.00021177000000000001,
+          "quality_simple": 8.875,
+          "cost_medium": 0.000476955,
+          "quality_medium": 9.8,
+          "cost_complex": 0.00102954,
+          "quality_complex": 10
+        },
+        "B_medium_to_large": {
+          "n": 30,
+          "cost_usd_per_request": 0.0006718049999999999,
+          "eval_score_pass_rate_pct": 90,
+          "quality_out_of_10": 9.558333333333334,
+          "latency_mean_ms": 3318.766666666667,
+          "latency_p50_ms": 3585,
+          "latency_p95_ms": 5143.099999999999,
+          "cost_simple": 0.00021177000000000001,
+          "quality_simple": 8.875,
+          "cost_medium": 0.000774105,
+          "quality_medium": 9.8,
+          "cost_complex": 0.00102954,
+          "quality_complex": 10
+        },
+        "Oracle_perfect_router": {
+          "n": 30,
+          "cost_usd_per_request": 0.000507335,
+          "eval_score_pass_rate_pct": 90,
+          "quality_out_of_10": 9.558333333333334,
+          "latency_mean_ms": 2264.9333333333334,
+          "latency_p50_ms": 1810,
+          "latency_p95_ms": 4408.449999999999,
+          "cost_simple": 0.0001683,
+          "quality_simple": 8.875,
+          "cost_medium": 0.0003916650000000001,
+          "quality_medium": 9.8,
+          "cost_complex": 0.0009620399999999999,
+          "quality_complex": 10
+        }
+      }
+    }
+  ]
+}

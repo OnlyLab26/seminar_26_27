@@ -1,0 +1,24 @@
+{
+  "name": "seminar-b5-model-routing",
+  "version": "1.0.0",
+  "description": "Does model routing reduce the average API cost per travel-planning request (USD) while maintaining response quality? (CSC13114 seminar, topic B5)",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "measure": "node src/cli.js analyze",
+    "measure:live": "node src/cli.js collect && node src/cli.js analyze",
+    "estimate": "node src/cli.js estimate",
+    "test": "node test/test.js",
+    "simulate": "node src/simulate.js",
+    "simulate:measured": "node src/simulate.js --from-results",
+    "app": "node app/server.js",
+    "app:demo": "node app/server.js --demo",
+    "check": "node scripts/check-submission.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.3.0",
+    "groq-sdk": "^1.6.0"
+  }
+}

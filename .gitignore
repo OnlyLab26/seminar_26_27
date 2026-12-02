@@ -1,0 +1,12 @@
+
+node_modules/
+.env
+*.log
+
+# Experimental and backup datasets
+/results-final/
+/results-live-test/
+/results-live-test-2/
+
+# Keep the official experimental results
+!/results/
